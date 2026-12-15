@@ -63,7 +63,7 @@ function drawCoords(){$('coordList').textContent=Object.keys(coords).sort().join
 function download(name,data,type='text/csv'){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
 function csv(x){return '"'+String(x??'').replaceAll('"','""')+'"'}
 ['cash','award','fees','surcharges','cashExtras','mileValue','aaMiles','dlMiles','aaFees','dlFees'].forEach(id=>$(id).oninput=calculate);
-$('program').onchange=()=>{$('mileValue').value=$('program').value==='AA'?$ ('aaValue').value:$('dlValue').value;calculate()};
+$('program').onchange=()=>{$('mileValue').value=$('program').value==='AA'?$('aaValue').value:$('dlValue').value;calculate()};
 $('aaValue').oninput=()=>{if($('program').value==='AA'){$('mileValue').value=$('aaValue').value;calculate()}};$('dlValue').oninput=()=>{if($('program').value==='DL'){$('mileValue').value=$('dlValue').value;calculate()}};
 ['method','baseFare','perDollar','elite','farePct','distElite','adjustment'].forEach(id=>$(id).oninput=route);
 $('addLeg').onclick=()=>{legs.push({from:'',to:'',pct:''});drawLegs()};$('clearLegs').onclick=()=>{legs=[];drawLegs()};
